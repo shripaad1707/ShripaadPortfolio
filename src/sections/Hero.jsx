@@ -58,7 +58,7 @@ const BUILDS = [
   { t: 'Voice receptionists', s: 'that pick up every call and log it in your CRM.' },
   { t: 'Lead pipelines', s: 'that score, tag and follow up without a spreadsheet.' },
   { t: 'Websites & apps', s: 'that load fast, look sharp and plug into your systems.' },
-  { t: '3D renders & ads', s: 'made for product pages, Reels and TikTok.' }
+  { t: '3D, films & ads', s: 'launch films, product renders and vertical ads.' }
 ];
 const BUILD_MS = 2800;
 

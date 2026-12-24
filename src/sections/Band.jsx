@@ -1,6 +1,6 @@
 import ScrollVelocity from '../components/rb/ScrollVelocity.jsx';
 
-const WORDS = ['AI agents', 'Automations', 'Websites', 'Web apps', 'Voice AI', '3D renders', 'Short-form video'];
+const WORDS = ['AI agents', 'Automations', 'Websites', 'Web apps', 'Voice AI', '3D renders', 'Short-form video', 'AI video editing'];
 
 export default function Band() {
   return (

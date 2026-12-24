@@ -33,19 +33,49 @@ export const WORK = [
   {
     id: 'relay',
     n: '01',
-    title: 'Relay.ai',
-    kind: 'AI web app · built end to end',
+    title: 'Relay AI',
+    kind: 'Voice AI agent · Windows, web & phone',
     year: '2026',
-    text: 'An AI assistant for work. It turns meetings and email into tasks, drafts replies and books meetings — and nothing is sent until you approve it.',
-    tags: ['Next.js', 'Supabase', 'Gemini AI', 'Gmail & Calendar APIs'],
-    video: 'media/relay-tour.mp4',
-    poster: 'img/work/relay-poster.webp',
+    text: 'It began as an assistant for email and meetings. Now you talk and it does the work: it hears you, sees your screen, and never sends or deletes anything without your yes.',
+    does: [
+      'Opens and uses any app',
+      'Finds files, tabs and windows',
+      'Writes and answers email',
+      'Turns meetings into tasks',
+      'Plans the week, reminds you',
+      'Fills in forms on websites',
+      'Writes, runs and fixes code',
+      'Keeps working while you sleep'
+    ],
+    tags: ['Python', 'Next.js', 'Supabase', 'Gemini Live', 'On-device speech', '1,700+ tests'],
+    video: 'media/relay-now.mp4',
+    poster: 'img/work/relay-now.webp',
+    film: true,
+    bar: 'relay · scenes from the launch film',
+    alt: 'What Relay does, in scenes from its launch film',
     href: 'https://relay-ai-ivory-chi.vercel.app/',
-    cta: 'Open the live app'
+    cta: 'Open the live app',
+    more: { id: 'film', label: 'Watch the film' }
+  },
+  {
+    id: 'relay-film',
+    n: '02',
+    title: 'The Relay film',
+    kind: 'Launch film · AI video editing',
+    year: '2026',
+    text: 'A 90-second launch film in 22 scenes, where every shot turns into the next in time with the music. I directed it scene by scene and made it with Claude.',
+    tags: ['Direction', 'Storyboard', '3D motion', 'AI video editing', 'Sound design'],
+    video: 'media/relay-film-loop.mp4',
+    poster: 'img/work/relay-film.webp',
+    film: true,
+    bar: 'relay film · 1:30',
+    alt: 'Scenes from the Relay launch film',
+    href: '#film',
+    cta: 'Watch with sound'
   },
   {
     id: 'flowstack',
-    n: '02',
+    n: '03',
     title: 'FlowStack AI',
     kind: 'AI automation marketplace',
     year: '2026',
@@ -58,7 +88,7 @@ export const WORK = [
   },
   {
     id: 'skyline',
-    n: '03',
+    n: '04',
     title: 'Skyline Villas',
     kind: 'Website · 3D model · AI assistant',
     year: '2026',
@@ -71,7 +101,7 @@ export const WORK = [
   },
   {
     id: 'renders',
-    n: '04',
+    n: '05',
     title: '3D Villa & Renders',
     kind: 'Blender · architecture & products',
     year: '2026',
@@ -207,6 +237,16 @@ export const SYSTEMS = [
   }
 ];
 
+export const FILM = {
+  title: ['90 seconds, 22 scenes.', 'Every shot turns into the next.'],
+  text: 'I directed it scene by scene: the idea, the look, and what each shot has to show. Claude made it with me in code, from the 3D and the animation to the edit, the voice and the sound.',
+  facts: ['1:30', '1080p, 60 fps', 'Narration, music & effects'],
+  credit: 'Directed by Shripaad Koduri. Made with Claude.',
+  src: 'media/relay-film.mp4',
+  poster: 'img/work/relay-film-poster.webp',
+  captions: 'media/relay-film.vtt'
+};
+
 export const RENDERS = [
   { id: 'solenne', name: 'Solenne serum', image: 'img/renders/solenne.webp' },
   { id: 'sneaker', name: 'Runner sneaker', image: 'img/renders/sneaker.webp' },
@@ -228,7 +268,7 @@ export const SKILLS = [
   { n: '02', group: 'AI & Agents', items: ['OpenAI API', 'Google Gemini', 'AI Agents', 'RAG', 'Prompt engineering', 'VAPI voice'] },
   { n: '03', group: 'Frontend', items: ['React', 'Next.js', 'Vite', 'HTML / CSS / JS', 'Motion', 'GSAP'] },
   { n: '04', group: 'Backend & Data', items: ['Supabase', 'Airtable', 'Google Sheets', 'Python (learning)', 'FastAPI (learning)'] },
-  { n: '05', group: 'Design & 3D', items: ['Figma', 'Blender', 'Three.js', 'Motion design', 'UGC & AI video'] },
+  { n: '05', group: 'Design, 3D & video', items: ['Figma', 'Blender', 'Three.js', 'Motion design', 'AI video editing', 'UGC & AI video'] },
   { n: '06', group: 'Ways of working', items: ['Git & GitHub', 'Vercel', 'Client discovery', 'Fixed-scope delivery'] }
 ];
 
@@ -249,8 +289,8 @@ export const TIMELINE = [
   {
     when: '2026',
     title: 'Products shipped',
-    where: 'Relay.ai · FlowStack AI · Skyline Villas',
-    points: ['Three live products designed, built and deployed end to end — AI web apps, an automation marketplace and a 3D real-estate site.']
+    where: 'Relay AI · FlowStack AI · Skyline Villas',
+    points: ['Three live products designed, built and deployed end to end — a voice AI agent for Windows, web and phone, an automation marketplace and a 3D real-estate site.']
   },
   {
     when: 'Certification',

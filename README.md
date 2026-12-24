@@ -12,7 +12,7 @@ Built for the **Skillinf Portfolio Design Hackathon 2026**.
 - **Scroll-scrubbed manifesto**: words light up as you scroll, with an inline portrait pill and a spinning badge.
 - **Sticky stacked project cards** that scale back as the next one slides over, each with a browser-frame video that plays only while visible.
 - **Automation systems** as auto-advancing tabs with an animated pipeline, points and metrics.
-- **Studio**: drag carousel of Blender renders and a fanned set of phones playing UGC-style ads.
+- **Studio**: the Relay launch film with sound and captions, a drag carousel of Blender renders and a fanned set of phones playing UGC-style ads.
 - Spotlight skill cards, a scroll-filled experience timeline, and a lime contact section with a mailto project form.
 - Lenis smooth scrolling, a page loader, a scroll progress bar, click sparks and a cursor-reveal footer wordmark.
 - Fully responsive (desktop, tablet, phone) and respects `prefers-reduced-motion`.

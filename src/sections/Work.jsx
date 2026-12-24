@@ -15,6 +15,7 @@ function host(href) {
   }
 }
 
+/* p.film: scenes from the film, shown whole on its own dark ground instead of cropped */
 function Media({ p }) {
   const ref = useRef(null);
   const vid = useRef(null);
@@ -34,11 +35,11 @@ function Media({ p }) {
           <i />
           <i />
         </span>
-        <span className="frame__url">{host(p.href)}</span>
+        <span className="frame__url">{p.bar ?? host(p.href)}</span>
       </div>
-      <div className="frame__body">
+      <div className={`frame__body ${p.film ? 'is-film' : ''}`}>
         {p.video ? (
-          <video ref={vid} src={p.video} poster={p.poster} muted loop playsInline preload="metadata" aria-label={`${p.title} — screen recording`} />
+          <video ref={vid} src={p.video} poster={p.poster} muted loop playsInline preload="metadata" aria-label={p.alt ?? `${p.title} — screen recording`} />
         ) : (
           <img src={p.image} alt={`${p.title} — preview`} loading="lazy" />
         )}
@@ -64,19 +65,33 @@ function Card({ p, i, total, progress, stack }) {
             <span className="pcard__kind mono">{p.kind}</span>
             <h3 className="pcard__title">{p.title}</h3>
             <p className="pcard__text">{p.text}</p>
+            {p.does && (
+              <ul className="pcard__does">
+                {p.does.map(d => (
+                  <li key={d}>{d}</li>
+                ))}
+              </ul>
+            )}
             <ul className="chips">
               {p.tags.map(t => (
                 <li key={t}>{t}</li>
               ))}
             </ul>
           </div>
-          <a
-            href={p.href}
-            className="pcard__cta"
-            {...(internal ? { onClick: e => goTo(e, p.href.slice(1)) } : { target: '_blank', rel: 'noreferrer' })}
-          >
-            {p.cta} <span>{internal ? '↓' : '↗'}</span>
-          </a>
+          <div className="pcard__links">
+            <a
+              href={p.href}
+              className="pcard__cta"
+              {...(internal ? { onClick: e => goTo(e, p.href.slice(1)) } : { target: '_blank', rel: 'noreferrer' })}
+            >
+              {p.cta} <span>{internal ? '↓' : '↗'}</span>
+            </a>
+            {p.more && (
+              <a href={`#${p.more.id}`} className="link-btn" onClick={e => goTo(e, p.more.id)}>
+                {p.more.label} <span>↓</span>
+              </a>
+            )}
+          </div>
         </div>
         <div className="pcard__media">
           <Media p={p} />

@@ -2,7 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { motion, useInView, useReducedMotion } from 'motion/react';
 import { MaskHeading, Reveal } from '../lib/motion.jsx';
 import { Eyebrow } from './About.jsx';
-import { RENDERS, UGC } from '../content.js';
+import { FILM, RENDERS, UGC } from '../content.js';
 
 function Carousel() {
   const viewport = useRef(null);
@@ -52,6 +52,67 @@ function Carousel() {
   );
 }
 
+/* The film: nothing is loaded until it's played, and it stops when it's scrolled away */
+function Film() {
+  const box = useRef(null);
+  const vid = useRef(null);
+  const [on, setOn] = useState(false);
+  const inView = useInView(box, { amount: 0.15 });
+  useEffect(() => {
+    if (!inView) vid.current?.pause?.();
+  }, [inView]);
+  const play = () => {
+    setOn(true);
+    vid.current?.play?.().catch(() => {});
+  };
+  const ended = () => {
+    setOn(false);
+    vid.current?.load?.();
+  };
+  return (
+    <div className="container film" id="film">
+      <Reveal className="film__player">
+        <div className="film__box" ref={box}>
+          <video ref={vid} src={FILM.src} poster={FILM.poster} controls={on} playsInline preload="none" onPlay={() => setOn(true)} onEnded={ended} aria-label="The Relay film, 1 minute 30 seconds, with sound">
+            <track kind="captions" src={FILM.captions} srcLang="en" label="English" />
+          </video>
+          {!on && (
+            <button type="button" className="film__play" onClick={play} aria-label="Play the Relay film with sound">
+              <b>
+                <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                  <path d="M7 4.6v14.8a1 1 0 0 0 1.53.85l11.6-7.4a1 1 0 0 0 0-1.7L8.53 3.75A1 1 0 0 0 7 4.6Z" fill="currentColor" />
+                </svg>
+                <span>Play with sound</span>
+              </b>
+            </button>
+          )}
+        </div>
+      </Reveal>
+      <div className="film__text">
+        <Reveal className="mono film__label">LAUNCH FILM</Reveal>
+        <Reveal as="h3" className="film__title" delay={0.08}>
+          {FILM.title.map(t => (
+            <span key={t}>{t}</span>
+          ))}
+        </Reveal>
+        <Reveal as="p" delay={0.14}>
+          {FILM.text}
+        </Reveal>
+        <Reveal delay={0.2}>
+          <ul className="chips">
+            {FILM.facts.map(f => (
+              <li key={f}>{f}</li>
+            ))}
+          </ul>
+        </Reveal>
+        <Reveal as="p" className="film__credit" delay={0.24}>
+          {FILM.credit}
+        </Reveal>
+      </div>
+    </div>
+  );
+}
+
 function PhoneAd({ a, i }) {
   const ref = useRef(null);
   const vid = useRef(null);
@@ -93,13 +154,14 @@ export default function Studio() {
         <div className="studio__head">
           <div>
             <Eyebrow n="04">Studio</Eyebrow>
-            <MaskHeading className="h2" lines={['3D, motion &', <span className="hl">short-form video.</span>]} />
+            <MaskHeading className="h2" lines={['Film, 3D &', <span className="hl">short-form video.</span>]} />
           </div>
           <Reveal as="p" className="lead" delay={0.15}>
-            The creative side: product renders lit in Blender, and vertical ads made for Reels and TikTok. All brands shown are concepts made for this portfolio.
+            The creative side: a launch film, product renders lit in Blender, and vertical ads made for Reels and TikTok. Apart from Relay, the brands shown are concepts made for this portfolio.
           </Reveal>
         </div>
       </div>
+      <Film />
       <Reveal className="carousel__hint mono container">← drag to explore →</Reveal>
       <Carousel />
       <div className="container ads">

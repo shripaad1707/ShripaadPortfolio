@@ -30,7 +30,7 @@ function W({ children, progress, range, reduce }) {
 const SERVICES = [
   { n: '01', t: 'AI agents & automations', d: 'n8n workflows, WhatsApp and email agents, voice receptionists and follow-ups that run 24/7.' },
   { n: '02', t: 'Websites & web apps', d: 'Fast, considered sites and AI-powered apps — from landing pages to full products.' },
-  { n: '03', t: '3D & video', d: 'Blender product renders and short-form UGC-style ads made for Reels and TikTok.' }
+  { n: '03', t: '3D & video', d: 'Launch films and video editing with AI, Blender product renders, and short UGC-style ads for Reels and TikTok.' }
 ];
 
 export default function About() {
