@@ -51,31 +51,14 @@ export const WORK = [
     video: 'media/relay-now.mp4',
     poster: 'img/work/relay-now.webp',
     film: true,
-    bar: 'relay · scenes from the launch film',
-    alt: 'What Relay does, in scenes from its launch film',
+    bar: 'relay · what it does',
+    alt: 'What Relay does, shown in short animated scenes',
     href: 'https://relay-ai-ivory-chi.vercel.app/',
-    cta: 'Open the live app',
-    more: { id: 'film', label: 'Watch the film' }
-  },
-  {
-    id: 'relay-film',
-    n: '02',
-    title: 'The Relay film',
-    kind: 'Launch film · AI video editing',
-    year: '2026',
-    text: 'A 90-second launch film in 22 scenes, where every shot turns into the next in time with the music. I directed it scene by scene and made it with Claude.',
-    tags: ['Direction', 'Storyboard', '3D motion', 'AI video editing', 'Sound design'],
-    video: 'media/relay-film-loop.mp4',
-    poster: 'img/work/relay-film.webp',
-    film: true,
-    bar: 'relay film · 1:30',
-    alt: 'Scenes from the Relay launch film',
-    href: '#film',
-    cta: 'Watch with sound'
+    cta: 'Open the live app'
   },
   {
     id: 'flowstack',
-    n: '03',
+    n: '02',
     title: 'FlowStack AI',
     kind: 'AI automation marketplace',
     year: '2026',
@@ -88,28 +71,16 @@ export const WORK = [
   },
   {
     id: 'skyline',
-    n: '04',
+    n: '03',
     title: 'Skyline Villas',
-    kind: 'Website · 3D model · AI assistant',
+    kind: 'Website · 3D villa · AI assistant',
     year: '2026',
-    text: 'A premium website for a villa developer, with a 3D model buyers can rotate and an assistant that answers price questions on the spot.',
-    tags: ['React', 'Three.js', 'Blender', 'AI assistant'],
+    text: 'A premium website for a villa developer. I modelled the three-storey villa in Blender, with its terraces, landscaping and lighting, so buyers can rotate it in 3D, and an assistant answers their price questions on the spot.',
+    tags: ['React', 'Three.js', 'Blender', 'Architectural viz', 'AI assistant'],
     video: 'media/villa-orbit.mp4',
     poster: 'img/work/skyline-site.webp',
     href: 'https://skylinevillas-puce.vercel.app/',
     cta: 'Open the website'
-  },
-  {
-    id: 'renders',
-    n: '05',
-    title: '3D Villa & Renders',
-    kind: 'Blender · architecture & products',
-    year: '2026',
-    text: 'A modern three-storey villa modelled in Blender — terraces, landscaping and lighting — plus studio-style product renders for concept brands, made for ads and listings.',
-    tags: ['Blender', 'Cycles', 'Architectural viz', 'Art direction'],
-    image: 'img/work/villa-blender.webp',
-    href: '#studio',
-    cta: 'See the gallery'
   }
 ];
 
