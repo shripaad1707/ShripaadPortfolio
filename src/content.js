@@ -267,7 +267,7 @@ export const SKILLS = [
   { n: '01', group: 'Automation', items: ['n8n', 'Make', 'Zapier', 'Webhooks', 'REST APIs', 'JSON'] },
   { n: '02', group: 'AI & Agents', items: ['OpenAI API', 'Google Gemini', 'AI Agents', 'RAG', 'Prompt engineering', 'VAPI voice'] },
   { n: '03', group: 'Frontend', items: ['React', 'Next.js', 'Vite', 'HTML / CSS / JS', 'Motion', 'GSAP'] },
-  { n: '04', group: 'Backend & Data', items: ['Supabase', 'Airtable', 'Google Sheets', 'Python (learning)', 'FastAPI (learning)'] },
+  { n: '04', group: 'Backend & Data', items: ['Supabase', 'Airtable', 'Google Sheets', 'Python', 'FastAPI'] },
   { n: '05', group: 'Design, 3D & video', items: ['Figma', 'Blender', 'Three.js', 'Motion design', 'AI video editing', 'UGC & AI video'] },
   { n: '06', group: 'Ways of working', items: ['Git & GitHub', 'Vercel', 'Client discovery', 'Fixed-scope delivery'] }
 ];

@@ -15,7 +15,7 @@ export default function Skills() {
             <MaskHeading className="h2" lines={['What I work with,', <span className="hl">every day.</span>]} />
           </div>
           <Reveal as="p" className="lead" delay={0.15}>
-            Strongest in automation and AI integration, comfortable across the frontend — and honest about what I’m still learning (dashed).
+            Strongest in automation and AI integration, and comfortable across the backend and the frontend.
           </Reveal>
         </div>
         <Stagger className="skill-grid" stagger={0.07}>
