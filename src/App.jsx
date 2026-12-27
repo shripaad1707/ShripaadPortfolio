@@ -1,77 +1,54 @@
-import { useEffect, useState } from 'react';
-import { MotionConfig, motion, useScroll, useSpring } from 'motion/react';
+import { useCallback, useEffect, useState } from 'react';
+import { MotionConfig } from 'motion/react';
 import Lenis from 'lenis';
 import 'lenis/dist/lenis.css';
 
-import ClickSpark from './components/rb/ClickSpark.jsx';
-import GradualBlur from './components/rb/GradualBlur.jsx';
-import { prefersReduced } from './lib/motion.jsx';
-
-import Loader from './sections/Loader.jsx';
-import Nav from './sections/Nav.jsx';
+import { reduced } from './lib/motion.jsx';
+import Header from './sections/Header.jsx';
 import Hero from './sections/Hero.jsx';
-import Band from './sections/Band.jsx';
-import About from './sections/About.jsx';
-import Work from './sections/Work.jsx';
-import Systems from './sections/Systems.jsx';
-import Studio from './sections/Studio.jsx';
-import Skills from './sections/Skills.jsx';
-import Experience from './sections/Experience.jsx';
+import Sites from './sections/Sites.jsx';
+import Automation from './sections/Automation.jsx';
+import Video from './sections/Video.jsx';
+import Models from './sections/Models.jsx';
+import Apps from './sections/Apps.jsx';
+import How from './sections/How.jsx';
 import Contact from './sections/Contact.jsx';
-import Footer from './sections/Footer.jsx';
-
-function ScrollProgress() {
-  const { scrollYProgress } = useScroll();
-  const scaleX = useSpring(scrollYProgress, { stiffness: 140, damping: 30, mass: 0.3 });
-  return <motion.div className="scroll-progress" style={{ scaleX }} aria-hidden="true" />;
-}
+import Viewer from './sections/Viewer.jsx';
 
 export default function App() {
-  const [ready, setReady] = useState(() => prefersReduced());
-  const [loaderGone, setLoaderGone] = useState(() => prefersReduced());
+  const [view, setView] = useState(null); // a film or a picture opened large
+  const open = useCallback(v => setView(v), []);
+  const close = useCallback(() => setView(null), []);
 
   useEffect(() => {
-    if (prefersReduced()) return;
-    const lenis = new Lenis({ duration: 1.15, easing: t => 1 - Math.pow(1 - t, 3.2), anchors: true });
+    if (reduced()) return;
+    const lenis = new Lenis({ duration: 1.15, easing: t => 1 - Math.pow(1 - t, 3.2), anchors: { offset: -64 } });
     window.__lenis = lenis;
-    let raf;
-    const loop = t => {
-      lenis.raf(t);
-      raf = requestAnimationFrame(loop);
-    };
-    raf = requestAnimationFrame(loop);
-    return () => {
-      cancelAnimationFrame(raf);
-      lenis.destroy();
-      window.__lenis = undefined;
-    };
+    let raf = requestAnimationFrame(function loop(t) { lenis.raf(t); raf = requestAnimationFrame(loop); });
+    return () => { cancelAnimationFrame(raf); lenis.destroy(); window.__lenis = undefined; };
   }, []);
 
+  // a link such as /#automation, sent to a client, lands on its section
   useEffect(() => {
-    if (ready) window.__lenis?.start();
-    else window.__lenis?.stop();
-  }, [ready]);
+    const el = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+    if (el) requestAnimationFrame(() => window.scrollTo({ top: el.getBoundingClientRect().top + scrollY - 64, behavior: 'instant' }));
+  }, []);
 
   return (
     <MotionConfig reducedMotion="user">
-      <ClickSpark sparkColor={['#d3f35a', '#0e2a20']} sparkSize={9} sparkRadius={20} sparkCount={8} duration={480} style={{ height: 'auto' }}>
-        {!loaderGone && <Loader onReveal={() => setReady(true)} onDone={() => setLoaderGone(true)} />}
-        <ScrollProgress />
-        <Nav ready={ready} />
-        <main>
-          <Hero ready={ready} />
-          <Band />
-          <About />
-          <Work />
-          <Systems />
-          <Studio />
-          <Skills />
-          <Experience />
-          <Contact />
-        </main>
-        <Footer />
-        <GradualBlur target="page" position="bottom" height="3rem" strength={0.9} layers={5} curve="bezier" exponential autoHide zIndex={40} />
-      </ClickSpark>
+      <a className="skip" href="#websites">Skip to the work</a>
+      <Header />
+      <main>
+        <Hero open={open} />
+        <Sites />
+        <Automation open={open} />
+        <Video open={open} />
+        <Models />
+        <Apps />
+        <How />
+        <Contact />
+      </main>
+      <Viewer view={view} close={close} />
     </MotionConfig>
   );
 }

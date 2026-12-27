@@ -1,274 +1,99 @@
-// All visible copy lives here so it can be edited in one place.
+// Every word on the page lives here, so it can be changed in one place.
 
 export const ME = {
-  name: 'Shripaad Koduri',
-  first: 'Shripaad',
-  role: 'AI Automation Engineer & Creative Developer',
-  location: 'Hyderabad, India',
+  name: 'Koduri Shripaad',
   email: 'shripaad17@gmail.com',
-  whatsapp: 'https://wa.me/917893155092?text=' + encodeURIComponent("Hi Shripaad, I saw your portfolio and I'd like to talk."),
+  whatsapp: 'https://wa.me/917893155092?text=' + encodeURIComponent("Hi Shripaad, I saw your website and I'd like to talk about a project."),
   linkedin: 'https://www.linkedin.com/in/shripaad-koduri/',
-  github: 'https://github.com/shripaad1707',
   instagram: 'https://www.instagram.com/shripaad_17/',
-  agency: 'https://shripaads-agency.vercel.app',
-  resume: 'resume-shripaad-koduri.pdf'
+  github: 'https://github.com/shripaad1707'
 };
 
 export const NAV = [
-  { id: 'work', label: 'Work' },
-  { id: 'systems', label: 'Systems' },
-  { id: 'about', label: 'About' },
-  { id: 'skills', label: 'Skills' },
-  { id: 'contact', label: 'Contact' }
+  ['Portfolio', '#websites'],
+  ['About', '#how-i-work'],
+  ['Skills', '#skills'],
+  ['Contact', '#contact']
 ];
 
-export const STATS = [
-  { to: 4, label: 'automation systems ready to deploy' },
-  { to: 1, prefix: '<', suffix: ' min', label: 'average reply time to a new lead' },
-  { to: 24, suffix: '/7', label: 'systems that never switch off' },
-  { to: 3, label: 'live products shipped in 2026' }
-];
-
-export const WORK = [
-  {
-    id: 'relay',
-    n: '01',
-    title: 'Relay AI',
-    kind: 'Voice AI agent · Windows, web & phone',
-    year: '2026',
-    text: 'It began as an assistant for email and meetings. Now you talk and it does the work: it hears you, sees your screen, and never sends or deletes anything without your yes.',
-    does: [
-      'Opens and uses any app',
-      'Finds files, tabs and windows',
-      'Writes and answers email',
-      'Turns meetings into tasks',
-      'Plans the week, reminds you',
-      'Fills in forms on websites',
-      'Writes, runs and fixes code',
-      'Keeps working while you sleep'
-    ],
-    tags: ['Python', 'Next.js', 'Supabase', 'Gemini Live', 'On-device speech', '1,700+ tests'],
-    video: 'media/relay-now.mp4',
-    poster: 'img/work/relay-now.webp',
-    film: true,
-    bar: 'relay · what it does',
-    alt: 'What Relay does, shown in short animated scenes',
-    href: 'https://relay-ai-ivory-chi.vercel.app/',
-    cta: 'Open the live app'
-  },
-  {
-    id: 'flowstack',
-    n: '02',
-    title: 'FlowStack AI',
-    kind: 'AI automation marketplace',
-    year: '2026',
-    text: 'A storefront for ready-made AI automations. Businesses browse workflows, see how each one works step by step, and launch it in a test space before it goes live.',
-    tags: ['React', 'Vite', 'Supabase', 'GSAP'],
-    video: 'media/flowstack-tour.mp4',
-    poster: 'img/work/flowstack-poster.webp',
-    href: 'https://flowstack-ai-eta.vercel.app/',
-    cta: 'Open the live site'
-  },
-  {
-    id: 'skyline',
-    n: '03',
-    title: 'Skyline Villas',
-    kind: 'Website · 3D villa · AI assistant',
-    year: '2026',
-    text: 'A premium website for a villa developer. I modelled the three-storey villa in Blender, with its terraces, landscaping and lighting, so buyers can rotate it in 3D, and an assistant answers their price questions on the spot.',
-    tags: ['React', 'Three.js', 'Blender', 'Architectural viz', 'AI assistant'],
-    video: 'media/villa-orbit.mp4',
-    poster: 'img/work/skyline-site.webp',
-    href: 'https://skylinevillas-puce.vercel.app/',
-    cta: 'Open the website'
-  }
-];
-
-export const ENGINEERING = [
-  {
-    id: 'ledgerlens',
-    repo: 'https://github.com/shripaad1707/ledgerlens',
-    shot: 'img/eng/ledgerlens.webp',
-    shotUrl: 'localhost:8000 · inbox / review',
-    name: 'Ledgerlens',
-    tag: 'Invoice AI · GST',
-    line: 'Reads Indian GST invoices — PDFs and phone photos — with Gemini, then checks every field with fixed GST rules before anything is paid.',
-    metric: '0 of 240',
-    metricLabel: 'wrong invoices auto-approved',
-    points: ['GSTIN checksum, IGST vs CGST + SGST and arithmetic rules', 'Crash-safe PostgreSQL job queue with lease + fencing', 'Reviewer screen with the original page beside the values'],
-    stack: ['Python', 'FastAPI', 'PostgreSQL', 'Gemini'],
-    tests: 316
-  },
-  {
-    id: 'gauge',
-    repo: 'https://github.com/shripaad1707/gauge',
-    shot: 'img/eng/gauge.webp',
-    shotUrl: '127.0.0.1:8765 · compare',
-    name: 'Gauge',
-    tag: 'LLM evaluation',
-    line: 'Regression testing for AI features: runs two prompt or model versions on the same cases and says better, worse or "not enough evidence" — with statistics.',
-    metric: '0 → 24/24',
-    metricLabel: 'invoices fully correct after a prompt rewrite',
-    points: ['Paired significance tests + detectable-change estimate', 'LLM judges gated until calibrated against a person', 'CI gate, resumable runs and a web comparison view'],
-    stack: ['Python', 'SQLite', 'Statistics', 'Gemini'],
-    tests: 148
-  },
-  {
-    id: 'vaultline',
-    repo: 'https://github.com/shripaad1707/vaultline',
-    shot: 'img/eng/vaultline.webp',
-    shotUrl: '127.0.0.1:8100 · ask',
-    name: 'Vaultline',
-    tag: 'Permission-aware RAG',
-    line: 'A company chatbot that answers only from documents the asker may read — permissions enforced inside PostgreSQL, before the model sees anything.',
-    metric: '0 of 972',
-    metricLabel: 'leak checks failed on Gemini',
-    points: ['Row-level security between companies', 'Allow lists applied inside hybrid vector + keyword search', 'Canary strings in every restricted doc to prove no leaks'],
-    stack: ['Python', 'PostgreSQL 16', 'RAG', 'Gemini'],
-    tests: 62
-  }
-];
-
-export const SYSTEMS = [
-  {
-    id: 'whatsapp',
-    n: '01',
-    title: 'WhatsApp AI Agent',
-    sub: 'Lead capture, qualification & site-visit booking for real estate.',
-    flow: ['WhatsApp msg', 'AI agent + RAG', 'Qualify', 'Book visit', 'CRM sync'],
-    points: [
-      'Instant replies via Meta Business API webhooks',
-      'GPT agent answers property questions from a custom knowledge base',
-      'Checks live calendar slots and books conflict-free visits',
-      'Multi-day follow-ups for leads that go quiet'
-    ],
-    metrics: [
-      ['24/7', 'always on'],
-      ['<1 min', 'avg. response'],
-      ['0', 'missed leads']
-    ],
-    stack: ['n8n', 'OpenAI', 'WhatsApp API', 'Airtable', 'Google Calendar', 'Supabase']
-  },
-  {
-    id: 'email',
-    n: '02',
-    title: 'Email Lead Qualifier',
-    sub: 'Inbound email triage, Hot / Warm / Cold scoring and automatic follow-up.',
-    flow: ['Gmail trigger', 'Clean + parse', 'AI scoring', 'Smart reply', 'Follow-up'],
-    points: [
-      'Parses and cleans every inbound enquiry automatically',
-      'GPT agent scores leads Hot, Warm or Cold',
-      'Context-aware replies written for each enquiry',
-      'Spam filtered out, CRM records created and updated'
-    ],
-    metrics: [
-      ['Mins', 'reply turnaround'],
-      ['3×', 'follow-up touches'],
-      ['100%', 'leads triaged']
-    ],
-    stack: ['n8n', 'Gmail', 'OpenAI', 'Airtable', 'Google Sheets']
-  },
-  {
-    id: 'voice',
-    n: '03',
-    title: 'Voice AI Receptionist',
-    sub: 'Answers calls, books appointments and logs every conversation.',
-    flow: ['Inbound call', 'Transcribe', 'GPT-4.1', 'Check calendar', 'Confirm'],
-    points: [
-      'Natural phone conversations with GPT-4.1 and Deepgram',
-      'Handles bookings, rescheduling, pricing and FAQs',
-      'Confirmations by WhatsApp or SMS, plus owner alerts',
-      'Transcripts and outcomes saved to Google Sheets'
-    ],
-    metrics: [
-      ['~1.1s', 'reply latency'],
-      ['24/7', 'call coverage'],
-      ['0', 'missed calls']
-    ],
-    stack: ['VAPI', 'Twilio', 'Deepgram', 'OpenAI', 'Google Calendar']
-  },
-  {
-    id: 'invoice',
-    n: '04',
-    title: 'Document AI Extractor',
-    sub: 'Invoices and documents from Gmail & Drive into clean spreadsheets.',
-    flow: ['Gmail / Drive', 'OCR + AI', 'Extract fields', 'Validate', 'Sheets'],
-    points: [
-      'Watches inboxes and folders for new invoices',
-      'AI extracts vendor, totals, dates and line items',
-      'Validation catches duplicates and missing fields',
-      'Writes structured rows to Google Sheets automatically'
-    ],
-    metrics: [
-      ['80%', 'less manual entry'],
-      ['Secs', 'per document'],
-      ['1', 'source of truth']
-    ],
-    stack: ['n8n', 'OpenAI', 'Gmail', 'Google Drive', 'Google Sheets']
-  }
-];
-
-export const FILM = {
-  title: ['90 seconds, 22 scenes.', 'Every shot turns into the next.'],
-  text: 'I directed it scene by scene: the idea, the look, and what each shot has to show. Claude made it with me in code, from the 3D and the animation to the edit, the voice and the sound.',
-  facts: ['1:30', '1080p, 60 fps', 'Narration, music & effects'],
-  credit: 'Directed by Shripaad Koduri. Made with Claude.',
-  src: 'media/relay-film.mp4',
-  poster: 'img/work/relay-film-poster.webp',
-  captions: 'media/relay-film.vtt'
-};
-
-export const RENDERS = [
-  { id: 'solenne', name: 'Solenne serum', image: 'img/renders/solenne.webp' },
-  { id: 'sneaker', name: 'Runner sneaker', image: 'img/renders/sneaker.webp' },
-  { id: 'villa', name: 'Modern villa', image: 'img/renders/villa.webp' },
-  { id: 'tide', name: 'Tidewater soap', image: 'img/renders/tide.webp' },
-  { id: 'nova', name: 'NOVA headphones', image: 'img/work/nova-hero.webp' },
-  { id: 'earbuds', name: 'Wireless earbuds', image: 'img/renders/earbuds.webp' }
-];
-
-export const UGC = [
-  { id: 'ad1', product: 'Velora Skin', angle: 'Morning routine', src: 'media/ugc-ad1.mp4', poster: 'img/ugc/ad1.webp' },
-  { id: 'ad2', product: 'Cinder Lane', angle: 'Taste test', src: 'media/ugc-ad2.mp4', poster: 'img/ugc/ad2.webp' },
-  { id: 'ad3', product: 'Fernwick Naturals', angle: 'Quick demo', src: 'media/ugc-ad3.mp4', poster: 'img/ugc/ad3.webp' },
-  { id: 'ad4', product: 'Northbay Botanics', angle: 'Seasonal hook', src: 'media/ugc-ad4.mp4', poster: 'img/ugc/ad4.webp' }
+export const SCREEN = [
+  { title: 'STILLWOOD', sub: 'Furniture for Modern Living', img: 'img/hero/c-stillwood.webp', href: '#websites' },
+  { title: 'VEX', sub: 'Sneaker Brand', img: 'img/hero/c-vex.webp', href: '#video' },
+  { title: 'Lumino', sub: 'Compact Camera', img: 'img/hero/c-lumino.webp', href: '#websites' },
+  { title: 'Skyline Villas', sub: 'Real Estate', img: 'img/hero/c-skyline.webp', href: '#websites' }
 ];
 
 export const SKILLS = [
-  { n: '01', group: 'Automation', items: ['n8n', 'Make', 'Zapier', 'Webhooks', 'REST APIs', 'JSON'] },
-  { n: '02', group: 'AI & Agents', items: ['OpenAI API', 'Google Gemini', 'AI Agents', 'RAG', 'Prompt engineering', 'VAPI voice'] },
-  { n: '03', group: 'Frontend', items: ['React', 'Next.js', 'Vite', 'HTML / CSS / JS', 'Motion', 'GSAP'] },
-  { n: '04', group: 'Backend & Data', items: ['Supabase', 'Airtable', 'Google Sheets', 'Python', 'FastAPI'] },
-  { n: '05', group: 'Design, 3D & video', items: ['Figma', 'Blender', 'Three.js', 'Motion design', 'AI video editing', 'UGC & AI video'] },
-  { n: '06', group: 'Ways of working', items: ['Git & GitHub', 'Vercel', 'Client discovery', 'Fixed-scope delivery'] }
+  ['Websites', 'Fast, clear and built around what you sell', '#websites'],
+  ['AI automation', 'Enquiries, emails and invoices handled', '#automation'],
+  ['Video', 'Launch films and short ads', '#video'],
+  ['3D models', 'Your product, from any angle', '#3d-models'],
+  ['Apps', 'Software made for how you work', '#apps']
 ];
 
-export const TOOLS = ['n8n', 'OpenAI', 'Gemini', 'Supabase', 'WhatsApp API', 'Twilio', 'VAPI', 'Deepgram', 'Gmail', 'Google Calendar', 'Airtable', 'React', 'Next.js', 'Vite', 'Three.js', 'Blender', 'Figma', 'Vercel'];
-
-export const TIMELINE = [
-  {
-    when: 'Dec 2025 — Present',
-    title: 'AI Automation & Lead Systems Developer',
-    where: 'Freelance · Remote from Hyderabad',
-    points: [
-      'Design and deploy end-to-end systems for lead capture, qualification and follow-up across several client industries.',
-      'Build CRM pipelines with automated tagging, lead scoring and status tracking.',
-      'Shipped a clinic appointment system that files every patient request into a structured lead sheet automatically.',
-      'Integrate third-party APIs and webhooks, cutting task turnaround by up to 80%.'
-    ]
-  },
-  {
-    when: '2026',
-    title: 'Products shipped',
-    where: 'Relay AI · FlowStack AI · Skyline Villas',
-    points: ['Three live products designed, built and deployed end to end — a voice AI agent for Windows, web and phone, an automation marketplace and a 3D real-estate site.']
-  },
-  {
-    when: 'Certification',
-    title: 'Generative AI with AWS',
-    where: 'Amazon Web Services',
-    points: ['Foundations of building with generative AI and LLMs on AWS.']
-  }
+export const SITES = [
+  { id: 'stillwood', name: 'Stillwood', text: 'A furniture maker’s site that opens inside a tablet and turns its pages like a book.', href: 'https://stillwood-main.vercel.app', poster: 'img/sites/stillwood.webp', clip: 'clips/stillwood.mp4' },
+  { id: 'lumino', name: 'Lumino', text: 'A camera launch page. The 3D camera turns and opens as you scroll.', href: 'https://lumino-main.vercel.app', poster: 'img/sites/lumino.webp', clip: 'clips/lumino.mp4' },
+  { id: 'skyline', name: 'Skyline Villas', text: 'A property site with a villa you can turn in 3D and an assistant that answers questions.', href: 'https://skylinevillas-puce.vercel.app/', poster: 'img/sites/skyline.webp', clip: 'clips/skyline.mp4' }
 ];
 
-export const INDUSTRIES = ['Real estate', 'Clinics & healthcare', 'E-commerce brands', 'Digital agencies', 'Consultancies', 'Growing SMBs'];
+export const FILMS = {
+  reel: { title: 'Showreel', src: 'films/showreel.mp4' },
+  vex: { id: 'vex', title: 'VEX One', text: 'Launch film for a running shoe.', time: '1 min 06', poster: 'img/video/vex.webp', clip: 'clips/vex.mp4', src: 'films/vex-film.mp4', captions: 'films/vex-film.vtt' },
+  relay: { id: 'relay', title: 'Relay AI', text: 'Launch film for my own software.', time: '1 min 30', poster: 'img/video/relay.webp', clip: 'clips/relay.mp4', src: 'media/relay-film.mp4', captions: 'media/relay-film.vtt' }
+};
+
+export const ADS = [
+  { id: 'ad1', title: 'Skin balm, ten second ad', poster: 'img/video/ad1.webp', clip: 'media/ugc-ad1.mp4' },
+  { id: 'ad2', title: 'Hot sauce, ten second ad', poster: 'img/video/ad2.webp', clip: 'media/ugc-ad2.mp4' },
+  { id: 'ad3', title: 'Deodorant cream, ten second ad', poster: 'img/video/ad3.webp', clip: 'media/ugc-ad3.mp4' },
+  { id: 'ad4', title: 'Body butter, ten second ad', poster: 'img/video/ad4.webp', clip: 'media/ugc-ad4.mp4' }
+];
+
+export const MODELS = [
+  { name: 'VEX One', kind: 'Running shoe', shots: [['img/3d/vex_front3.webp', 'Front view of the shoe'], ['img/3d/vex_side.webp', 'Side view of the shoe'], ['img/3d/vex_heel.webp', 'Heel of the shoe']] },
+  { name: 'Lumino One', kind: 'Compact camera', shots: [['img/3d/lumino_q.webp', 'Front view of the camera'], ['img/3d/lumino_back.webp', 'Back of the camera with its screen'], ['img/3d/lumino_top.webp', 'The camera from above']] },
+  { name: 'Skyline Villas', kind: 'Three-storey home', shots: [['img/3d/villa_q.webp', 'The villa and its garden'], ['img/3d/villa_close.webp', 'The front of the villa'], ['img/3d/villa_air.webp', 'The villa from above']] }
+];
+
+export const CHAT = [
+  ['them', 'so can i schedule a visit tmr?'],
+  ['bot', 'Here are some available slots for your site visit:', ['1. Tue, 26 May at 10:00 am', '2. Tue, 26 May at 11:00 am', '3. Tue, 26 May at 12:00 pm', '4. Tue, 26 May at 1:00 pm']],
+  ['them', 'slot4'],
+  ['bot', 'Your site visit has been successfully confirmed']
+];
+
+export const EMAILS = [
+  ['Need AI Automation for Lead Follow-Up', 'Hot', 'Replied'],
+  ['Looking for CRM & Automation Support', 'Warm', 'Replied'],
+  ['We Will Connect Next Month', 'Warm', 'Pending']
+];
+
+export const INVOICES = [
+  ['INV-RE-001', 'Rahul Sharma', '₹86,15,000', 'Completed'],
+  ['INV-RE-002', 'Priya Reddy', '₹62,80,000', 'Completed'],
+  ['INV-RE-003', 'Arjun Kumar', '₹45,80,000', 'Pending']
+];
+
+// one product, step by step
+export const FLOW = [
+  { title: 'I build it in 3D', text: 'Your product is modelled once in Blender. Everything after this uses the same model.', img: 'img/3d/vex_front3.webp', alt: 'A 3D model of a running shoe' },
+  { title: 'I film the model', text: 'The same model becomes the launch film and the short ads. No studio, no shoot day.', img: 'img/video/vex.webp', alt: 'The same shoe landing in rain, from its launch film' },
+  { title: 'I build the website around it', text: 'The model turns on the page as people scroll, with short clips from the film beside it.', img: 'img/sites/lumino.webp', alt: 'A website built around a 3D camera' },
+  { title: 'I automate the replies', text: 'When people ask about it, they get an answer, and you get the lead.', chat: true }
+];
+
+export const PACKAGES = [
+  { name: 'Product in 3D', text: 'One Blender model and a set of photos from every angle.', parts: [1, 0, 0, 0] },
+  { name: 'Launch film', text: 'The 3D model, a launch film and short vertical ads cut from it.', parts: [1, 1, 0, 0] },
+  { name: 'Launch website', text: 'The 3D model on your own website, with short clips of it in motion.', parts: [1, 1, 1, 0] },
+  { name: 'Complete launch', text: 'The model, the film, the website, and automation that answers enquiries.', parts: [1, 1, 1, 1], best: true }
+];
+export const PARTS = ['3D', 'Video', 'Website', 'Automation'];
+
+export const STEPS = [
+  ['Tell me what you need', 'A message is enough. I reply within one working day.'],
+  ['Agree a plan and a fixed price', 'You know the cost and the date before anything starts.'],
+  ['See it while I build it', 'You get early versions and tell me what to change.'],
+  ['Go live', 'I launch it with you and hand over everything.']
+];

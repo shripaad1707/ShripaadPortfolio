@@ -1,100 +1,120 @@
-import { createElement, useEffect, useRef, useState } from 'react';
-import { motion, useInView, useReducedMotion } from 'motion/react';
+import { useEffect, useRef, useState } from 'react';
+import { motion, useInView } from 'motion/react';
 
-/* Motion tokens — premium-web-motion system */
 export const EASE = [0.16, 1, 0.3, 1];
-export const DUR = { quick: 0.6, base: 0.9, slow: 1.3, settle: 2.6 };
+export const reduced = () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-export const prefersReduced = () =>
-  typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+/** Fades up once, the first time it is seen. */
+export function Reveal({ as = 'div', delay = 0, y = 18, children, ...rest }) {
+  const Tag = motion[as];
+  if (reduced()) { const Plain = as; return <Plain {...rest}>{children}</Plain>; }
+  return (
+    <Tag initial={{ opacity: 0, y }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.12 }} transition={{ duration: 0.9, ease: EASE, delay }} {...rest}>
+      {children}
+    </Tag>
+  );
+}
 
-/* Masked line reveal: each line rises out of an invisible slot */
-export function MaskHeading({ lines, as = 'h2', className = '', immediate = false, delay = 0, amount = 0.25, hold = false }) {
+/** A heading whose lines rise out of a mask. */
+export function Lines({ as: As = 'h2', lines, now, delay = 0, ...rest }) {
   const ref = useRef(null);
-  const seen = useInView(ref, { once: true, amount });
-  const reduce = useReducedMotion();
-  return createElement(
-    as,
-    { ref, className: `mask-heading ${className}` },
-    lines.map((line, i) => (
-      <span key={i} className="mask-line">
-        <motion.span
-          className="mask-line__inner"
-          initial={reduce ? false : { y: '112%' }}
-          animate={!hold && (immediate || seen) ? { y: '0%' } : undefined}
-          transition={{ duration: DUR.slow, ease: EASE, delay: delay + i * 0.1 }}
-        >
-          {line}
-        </motion.span>
-      </span>
-    ))
-  );
-}
-
-/* Fade-up reveal */
-export function Reveal({ as = 'div', delay = 0, y = 18, duration = DUR.base, amount = 0.25, immediate = false, className, children, ...rest }) {
-  const reduce = useReducedMotion();
-  const Comp = motion[as] ?? motion.div;
-  const target = { opacity: 1, y: 0 };
+  const seen = useInView(ref, { once: true, amount: 0.3 });
+  const still = reduced();
   return (
-    <Comp
-      className={className}
-      initial={reduce ? false : { opacity: 0, y }}
-      {...(immediate ? { animate: target } : { whileInView: target, viewport: { once: true, amount } })}
-      transition={{ duration, ease: EASE, delay }}
-      {...rest}
-    >
-      {children}
-    </Comp>
+    <As ref={ref} {...rest}>
+      {lines.map((line, i) => (
+        <span className="line" key={i}>
+          <motion.span style={{ display: 'block' }} initial={still ? false : { y: '112%' }} animate={now || seen ? { y: '0%' } : undefined} transition={{ duration: 1.3, ease: EASE, delay: delay + i * 0.1 }}>
+            {line}
+          </motion.span>
+          {i < lines.length - 1 ? ' ' : ''}
+        </span>
+      ))}
+    </As>
   );
 }
 
-/* Stagger container: children rise in sequence */
-export function Stagger({ as = 'div', stagger = 0.06, y = 14, className, children, amount = 0.2, ...rest }) {
-  const reduce = useReducedMotion();
-  const Comp = motion[as] ?? motion.div;
-  return (
-    <Comp
-      className={className}
-      initial={reduce ? false : 'hidden'}
-      whileInView="show"
-      viewport={{ once: true, amount }}
-      variants={{ hidden: {}, show: { transition: { staggerChildren: stagger } } }}
-      {...rest}
-    >
-      {children}
-    </Comp>
-  );
-}
+/**
+ * A row of silent clips. While the row is on screen the clips take turns:
+ * one plays to its end, then the next one starts. The one under the mouse
+ * always goes first. On a phone it is simply the one in view.
+ */
+export function useDeck(ids) {
+  const [active, setActive] = useState(null);
+  const s = useRef({ seen: new Map(), hover: null, last: null }).current;
+  const io = useRef(null);
+  const calm = useRef(false);
 
-export const staggerItem = (y = 14) => ({
-  hidden: { opacity: 0, y },
-  show: { opacity: 1, y: 0, transition: { duration: DUR.base, ease: EASE } }
-});
+  const pick = after => {
+    if (s.hover) return setActive((s.last = s.hover));
+    if (calm.current) return setActive(null);
+    const on = ids.filter(id => (s.seen.get(id) || 0) > 0.6);
+    if (!on.length) return setActive(null);
+    if (after == null && on.includes(s.last)) return setActive(s.last);
+    const from = ids.indexOf(after ?? s.last);
+    const next = [...ids.slice(from + 1), ...ids.slice(0, from + 1)].find(id => on.includes(id));
+    s.last = next;
+    setActive(next);
+  };
+  const pickRef = useRef(pick);
+  pickRef.current = pick;
 
-/* Live clock (IST) */
-export function useClock(timeZone = 'Asia/Kolkata') {
-  const fmt = () =>
-    new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false, timeZone }).format(new Date());
-  const [t, setT] = useState(fmt);
   useEffect(() => {
-    const id = setInterval(() => setT(fmt()), 1000);
-    return () => clearInterval(id);
+    calm.current = reduced() || !!navigator.connection?.saveData;
+    io.current = new IntersectionObserver(es => {
+      es.forEach(e => s.seen.set(e.target.dataset.clip, e.isIntersecting ? e.intersectionRatio : 0));
+      pickRef.current();
+    }, { threshold: [0, 0.3, 0.61, 0.8, 1] });
+    document.querySelectorAll('[data-clip]').forEach(el => ids.includes(el.dataset.clip) && io.current.observe(el));
+    return () => io.current.disconnect();
   }, []);
-  return t;
+
+  const bind = id => ({
+    'data-clip': id,
+    onPointerEnter: e => { if (e.pointerType === 'mouse') { s.hover = id; pick(); } },
+    onPointerLeave: () => { if (s.hover === id) { s.hover = null; pick(); } },
+    onFocus: e => { if (e.target.matches(':focus-visible')) { s.hover = id; pick(); } },
+    onBlur: () => { if (s.hover === id) { s.hover = null; pick(); } }
+  });
+  return { active, bind, ended: id => { if (s.hover === id) return true; pick(id); return s.last === id; } };
 }
 
-export function useMediaQuery(q) {
-  const [m, setM] = useState(() => typeof window !== 'undefined' && window.matchMedia(q).matches);
+/** The picture, and over it the clip once it is really playing. */
+export function Clip({ src, poster, alt, on, onEnded, children }) {
+  const v = useRef(null);
+  const bar = useRef(null);
+  const [live, setLive] = useState(false);
+  const [wanted, setWanted] = useState(false);
+
+  useEffect(() => { if (on) setWanted(true); }, [on]);
   useEffect(() => {
-    const mq = window.matchMedia(q);
-    const on = () => setM(mq.matches);
-    on();
-    mq.addEventListener('change', on);
-    return () => mq.removeEventListener('change', on);
-  }, [q]);
-  return m;
-}
+    const el = v.current;
+    if (!el || !wanted) return;
+    if (on) el.play().catch(() => {});
+    else { el.pause(); setLive(false); }
+  }, [on, wanted]);
+  useEffect(() => {
+    if (!live) return;
+    let f;
+    const tick = () => {
+      const el = v.current;
+      if (el && bar.current && el.duration) bar.current.style.transform = `scaleX(${el.currentTime / el.duration})`;
+      f = requestAnimationFrame(tick);
+    };
+    tick();
+    return () => cancelAnimationFrame(f);
+  }, [live]);
 
-/* ?lite skips WebGL backgrounds (used for headless QA only) */
-export const LITE = typeof window !== 'undefined' && new URLSearchParams(window.location.search).has('lite');
+  return (
+    <div className="clip" data-live={live || undefined}>
+      <img src={poster} alt={alt} loading="lazy" decoding="async" />
+      {wanted && (
+        <video ref={v} src={src} muted playsInline preload="auto" aria-hidden="true" tabIndex={-1}
+          onPlaying={() => setLive(true)}
+          onEnded={e => { if (onEnded?.()) { e.target.currentTime = 0; e.target.play().catch(() => {}); } else { setLive(false); e.target.currentTime = 0; } }} />
+      )}
+      {children}
+      <i className="clip-bar" aria-hidden="true"><b ref={bar} /></i>
+    </div>
+  );
+}
