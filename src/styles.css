@@ -114,7 +114,7 @@ section p { color: var(--mut); text-wrap: pretty; }
 /* ---- clips */
 .card { display: block; width: 100%; }
 .card h3 { margin-top: 20px; } .card p { margin-top: 6px; }
-.card .row { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; }
+.row { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; }
 .clip { position: relative; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; background: var(--deep); transform: translateZ(0); }
 .clip > img, .clip > video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .clip > video { opacity: 0; transition: opacity .6s; }
@@ -172,7 +172,7 @@ button.card:not(.ad) .clip::after { content: ''; position: absolute; inset: 45% 
 
 /* ---- how I work */
 .chain { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(20px, 2.6vw, 44px); }
-.chain li { position: relative; }
+.chain li { position: relative; } .chain .shot a { display: block; height: 100%; } .chain .link { display: inline-block; margin-top: 12px; }
 .chain .shot { aspect-ratio: 4 / 3; background: #0a3424; }
 .chain li:not(:last-child)::after { content: ''; position: absolute; left: 100%; top: calc((22vw - 2.600vw) * .32); width: clamp(20px, 2.6vw, 44px); height: 2px; background: var(--glow); }
 .chain .chat { height: 100%; border: 0; border-radius: 0; padding: 16px; font-size: clamp(13px, .95vw, 15.500px); gap: 8px; line-height: 1.35; } .chain .chat p { padding: 8px 12px; margin: 0; color: var(--ink); }

@@ -17,10 +17,10 @@ export const NAV = [
 ];
 
 export const SCREEN = [
-  { title: 'STILLWOOD', sub: 'Furniture for Modern Living', img: 'img/hero/c-stillwood.webp', href: '#websites' },
+  { title: 'STILLWOOD', sub: 'Furniture for Modern Living', img: 'img/hero/c-stillwood.webp', href: 'https://stillwood-main.vercel.app' },
   { title: 'VEX', sub: 'Sneaker Brand', img: 'img/hero/c-vex.webp', href: '#video' },
-  { title: 'Lumino', sub: 'Compact Camera', img: 'img/hero/c-lumino.webp', href: '#websites' },
-  { title: 'Skyline Villas', sub: 'Real Estate', img: 'img/hero/c-skyline.webp', href: '#websites' }
+  { title: 'Lumino', sub: 'Compact Camera', img: 'img/hero/c-lumino.webp', href: 'https://lumino-main.vercel.app' },
+  { title: 'Skyline Villas', sub: 'Real Estate', img: 'img/hero/c-skyline.webp', href: 'https://skylinevillas-puce.vercel.app/' }
 ];
 
 export const SKILLS = [
@@ -52,8 +52,8 @@ export const ADS = [
 
 export const MODELS = [
   { name: 'VEX One', kind: 'Running shoe', shots: [['img/3d/vex_front3.webp', 'Front view of the shoe'], ['img/3d/vex_side.webp', 'Side view of the shoe'], ['img/3d/vex_heel.webp', 'Heel of the shoe']] },
-  { name: 'Lumino One', kind: 'Compact camera', shots: [['img/3d/lumino_q.webp', 'Front view of the camera'], ['img/3d/lumino_back.webp', 'Back of the camera with its screen'], ['img/3d/lumino_top.webp', 'The camera from above']] },
-  { name: 'Skyline Villas', kind: 'Three-storey home', shots: [['img/3d/villa_q.webp', 'The villa and its garden'], ['img/3d/villa_close.webp', 'The front of the villa'], ['img/3d/villa_air.webp', 'The villa from above']] }
+  { name: 'Lumino One', kind: 'Compact camera', site: 'https://lumino-main.vercel.app', shots: [['img/3d/lumino_q.webp', 'Front view of the camera'], ['img/3d/lumino_back.webp', 'Back of the camera with its screen'], ['img/3d/lumino_top.webp', 'The camera from above']] },
+  { name: 'Skyline Villas', kind: 'Three-storey home', site: 'https://skylinevillas-puce.vercel.app/', shots: [['img/3d/villa_q.webp', 'The villa and its garden'], ['img/3d/villa_close.webp', 'The front of the villa'], ['img/3d/villa_air.webp', 'The villa from above']] }
 ];
 
 export const CHAT = [
@@ -79,7 +79,7 @@ export const INVOICES = [
 export const FLOW = [
   { title: 'I build it in 3D', text: 'Your product is modelled once in Blender. Everything after this uses the same model.', img: 'img/3d/vex_front3.webp', alt: 'A 3D model of a running shoe' },
   { title: 'I film the model', text: 'The same model becomes the launch film and the short ads. No studio, no shoot day.', img: 'img/video/vex.webp', alt: 'The same shoe landing in rain, from its launch film' },
-  { title: 'I build the website around it', text: 'The model turns on the page as people scroll, with short clips from the film beside it.', img: 'img/sites/lumino.webp', alt: 'A website built around a 3D camera' },
+  { title: 'I build the website around it', text: 'The model turns on the page as people scroll, with short clips from the film beside it.', img: 'img/sites/lumino.webp', alt: 'The Lumino website, built around a 3D camera', href: 'https://lumino-main.vercel.app' },
   { title: 'I automate the replies', text: 'When people ask about it, they get an answer, and you get the lead.', chat: true }
 ];
 

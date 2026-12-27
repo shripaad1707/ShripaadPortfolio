@@ -24,7 +24,7 @@ function Screen() {
         <div className="screen-head"><strong>My Work</strong><a href="#websites">View All <Arrow /></a></div>
         <div className="screen-grid">
           {SCREEN.map((c, i) => (
-            <motion.a key={c.title} href={c.href} {...on(1 + i * 0.12, 26)}>
+            <motion.a key={c.title} href={c.href} {...(c.href.startsWith('http') && { target: '_blank', rel: 'noreferrer' })} {...on(1 + i * 0.12, 26)}>
               <img src={c.img} alt="" />
               <span><b>{c.title}</b>{c.sub}</span>
             </motion.a>

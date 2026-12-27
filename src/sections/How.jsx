@@ -13,9 +13,10 @@ export default function How() {
         <ol className="chain">
           {FLOW.map((f, i) => (
             <Reveal as="li" key={f.title} delay={i * 0.08}>
-              <div className="shot">{f.chat ? <Chat small /> : <img src={f.img} alt={f.alt} loading="lazy" />}</div>
+              <div className="shot">{f.chat ? <Chat small /> : f.href ? <a href={f.href} target="_blank" rel="noreferrer"><img src={f.img} alt={f.alt} loading="lazy" /></a> : <img src={f.img} alt={f.alt} loading="lazy" />}</div>
               <h4>{f.title}</h4>
               <p>{f.text}</p>
+              {f.href && <a className="link" href={f.href} target="_blank" rel="noreferrer">See Lumino <Arrow /></a>}
             </Reveal>
           ))}
         </ol>

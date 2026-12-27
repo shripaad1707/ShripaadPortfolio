@@ -1,15 +1,15 @@
 import { useState } from 'react';
 import { MODELS } from '../content.js';
 import { Reveal } from '../lib/motion.jsx';
-import { Head } from './bits.jsx';
+import { Arrow, Head } from './bits.jsx';
 
-function Model({ name, kind, shots }) {
+function Model({ name, kind, shots, site }) {
   const [on, setOn] = useState(0);
   return (
     <>
       <div className="stage">{shots.map(([src, alt], i) => <img key={src} src={src} alt={alt} aria-hidden={i !== on} data-on={i === on || undefined} loading="lazy" />)}</div>
       <div className="thumbs">{shots.map(([src, alt], i) => <button key={src} aria-label={alt} aria-pressed={i === on} onClick={() => setOn(i)} onPointerEnter={e => e.pointerType === 'mouse' && setOn(i)}><img src={src} alt="" loading="lazy" /></button>)}</div>
-      <h3>{name}</h3>
+      <div className="row"><h3>{name}</h3>{site && <a className="link" href={site} target="_blank" rel="noreferrer" aria-label={`Visit the ${name} website`}>Visit the site <Arrow /></a>}</div>
       <p>{kind}</p>
     </>
   );
