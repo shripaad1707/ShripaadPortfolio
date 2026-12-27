@@ -19,13 +19,13 @@ The site I send to clients. Each service has its own link, so a client can go st
 | Video | [/#video](https://shripaad-portfolio17.vercel.app/#video) |
 | 3D models | [/#3d-models](https://shripaad-portfolio17.vercel.app/#3d-models) |
 | Apps | [/#apps](https://shripaad-portfolio17.vercel.app/#apps) |
-| How I work, and packages | [/#how-i-work](https://shripaad-portfolio17.vercel.app/#how-i-work) |
+| How I work | [/#how-i-work](https://shripaad-portfolio17.vercel.app/#how-i-work) |
 
 ![The websites section](docs/work.jpg)
 
 ## Change something
 
-- **Words, links and packages:** `src/content.js`
+- **Words and links:** `src/content.js`
 - **Colours and type:** the top of `src/styles.css`
 - **Sections:** one file each in `src/sections`
 - **Pictures and clips:** `public/img`, `public/clips` and `public/films`

@@ -83,14 +83,6 @@ export const FLOW = [
   { title: 'I automate the replies', text: 'When people ask about it, they get an answer, and you get the lead.', chat: true }
 ];
 
-export const PACKAGES = [
-  { name: 'Product in 3D', text: 'One Blender model and a set of photos from every angle.', parts: [1, 0, 0, 0] },
-  { name: 'Launch film', text: 'The 3D model, a launch film and short vertical ads cut from it.', parts: [1, 1, 0, 0] },
-  { name: 'Launch website', text: 'The 3D model on your own website, with short clips of it in motion.', parts: [1, 1, 1, 0] },
-  { name: 'Complete launch', text: 'The model, the film, the website, and automation that answers enquiries.', parts: [1, 1, 1, 1], best: true }
-];
-export const PARTS = ['3D', 'Video', 'Website', 'Automation'];
-
 export const STEPS = [
   ['Tell me what you need', 'A message is enough. I reply within one working day.'],
   ['Agree a plan and a fixed price', 'You know the cost and the date before anything starts.'],

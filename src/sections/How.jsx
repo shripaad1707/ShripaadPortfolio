@@ -1,9 +1,7 @@
-import { FLOW, ME, PACKAGES, PARTS, STEPS } from '../content.js';
+import { FLOW, ME, STEPS } from '../content.js';
 import { Reveal } from '../lib/motion.jsx';
 import { Chat } from './Automation.jsx';
 import { Arrow, Head } from './bits.jsx';
-
-const ask = name => `https://wa.me/917893155092?text=${encodeURIComponent(`Hi Shripaad, I'd like to know more about the "${name}" package.`)}`;
 
 export default function How() {
   return (
@@ -21,17 +19,9 @@ export default function How() {
           ))}
         </ol>
 
-        <Reveal className="packs">
-          <h3>Take one part, or the whole package</h3>
-          <div className="pack pack-head" aria-hidden="true"><span /><span /><span className="parts">{PARTS.map(p => <i key={p}>{p}</i>)}</span><span /></div>
-          {PACKAGES.map(p => (
-            <div className="pack" key={p.name} data-best={p.best || undefined}>
-              <b>{p.name}</b>
-              <p>{p.text}</p>
-              <span className="parts" role="img" aria-label={'Includes ' + PARTS.filter((_, i) => p.parts[i]).join(', ')}>{p.parts.map((on, i) => <i key={i} data-on={on || undefined}>{on ? <svg viewBox="0 0 16 12"><path d="M1.500 6.500 5.800 10.500 14.500 1.500" fill="none" stroke="currentColor" strokeWidth="2.200" strokeLinecap="round" strokeLinejoin="round" /></svg> : null}</i>)}</span>
-              <a className="link" href={ask(p.name)} target="_blank" rel="noreferrer">Ask <span className="sr">about {p.name}</span><Arrow /></a>
-            </div>
-          ))}
+        <Reveal className="choose">
+          <h3>It’s your choice</h3>
+          <p>It can be just the product in 3D, a launch film, a launch website, or the complete launch with all of them together.</p>
         </Reveal>
 
         <div className="me">
