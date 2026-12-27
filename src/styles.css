@@ -198,7 +198,7 @@ h4 { font-size: clamp(23px, 1.65vw, 27px); line-height: 1.15; margin-top: 20px; 
 /* ---- contact */
 section.end { padding-bottom: 0; } .end::before { background: linear-gradient(90deg, #001f16d9, #001f1666); }
 .end-in { display: grid; grid-template-columns: 1fr minmax(0, 470px); gap: 40px 60px; align-items: end; }
-.end h2 { font-size: clamp(46px, 5.6vw, 94px); }
+.end h2 { font-size: clamp(44px, 4.8vw, 88px); }
 .end p { font-size: clamp(18px, 1.35vw, 22px); color: #e4efe9; } .end .hero-do { margin-top: 28px; } .end .pill.lime { margin: 0; }
 footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px 40px; margin-top: clamp(72px, 7vw, 120px); padding: 26px 0 32px; border-top: 1px solid #ffffff33; color: #dcebe3; }
 .social { display: flex; gap: 26px; } footer a:hover { color: var(--lime); }
