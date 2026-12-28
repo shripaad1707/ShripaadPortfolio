@@ -22,7 +22,7 @@ export default function App() {
 
   useEffect(() => {
     if (reduced()) return;
-    const lenis = new Lenis({ duration: 1.15, easing: t => 1 - Math.pow(1 - t, 3.2), anchors: { offset: -64 } });
+    const lenis = new Lenis({ respectReducedMotion: false, duration: 1.15, easing: t => 1 - Math.pow(1 - t, 3.2), anchors: { offset: -64 } });
     window.__lenis = lenis;
     let raf = requestAnimationFrame(function loop(t) { lenis.raf(t); raf = requestAnimationFrame(loop); });
     return () => { cancelAnimationFrame(raf); lenis.destroy(); window.__lenis = undefined; };
@@ -35,7 +35,7 @@ export default function App() {
   }, []);
 
   return (
-    <MotionConfig reducedMotion="user">
+    <MotionConfig reducedMotion="never">
       <a className="skip" href="#websites">Skip to the work</a>
       <Header />
       <main>

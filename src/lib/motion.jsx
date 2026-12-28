@@ -2,7 +2,8 @@ import { useEffect, useRef, useState } from 'react';
 import { motion, useInView } from 'motion/react';
 
 export const EASE = [0.16, 1, 0.3, 1];
-export const reduced = () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+// Everyone gets the motion: many Windows computers ask for less only because animation effects are switched off for speed.
+export const reduced = () => false;
 
 /** Fades up once, the first time it is seen. */
 export function Reveal({ as = 'div', delay = 0, y = 18, children, ...rest }) {

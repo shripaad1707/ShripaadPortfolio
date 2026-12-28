@@ -206,11 +206,8 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14
 .shut { position: absolute; right: 0; top: -54px; width: 44px; height: 44px; border-radius: 50%; border: 1.4px solid #ffffff8c; display: grid; place-items: center; transition: background .4s, color .4s; } .shut svg { width: 15px; } .shut:hover { background: #fff; color: var(--ink); }
 
 /* ---- motion that belongs to CSS; without it everything simply shows */
-@media (prefers-reduced-motion: no-preference) {
-  .chat:not([data-seen]) p { opacity: 0; translate: 0 12px; }
-  .chat p { transition: opacity .6s, translate .8s var(--ease); transition-delay: calc(var(--i) * .7s); }
-}
-@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; } }
+.chat:not([data-seen]) p { opacity: 0; translate: 0 12px; }
+.chat p { transition: opacity .6s, translate .8s var(--ease); transition-delay: calc(var(--i) * .7s); }
 
 /* ---- tablets and phones: words first, laptop under them */
 @media (max-width: 960px) {
