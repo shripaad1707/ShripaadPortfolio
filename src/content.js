@@ -39,6 +39,7 @@ export const SITES = [
 
 export const FILMS = {
   reel: { title: 'Showreel', src: 'films/showreel.mp4' },
+  nolen: { id: 'nolen', title: 'NOLEN Drift Shirt', text: 'Launch film for a concept clothing brand.', more: 'The cloth, the stitching and the buttons are all 3D. No shirt was sewn and no camera was used.', time: '1 min 04', poster: 'img/video/nolen.webp', clip: 'clips/nolen.mp4', src: 'films/nolen-film.mp4', captions: 'films/nolen-film.vtt' },
   vex: { id: 'vex', title: 'VEX One', text: 'Launch film for a running shoe.', time: '1 min 06', poster: 'img/video/vex.webp', clip: 'clips/vex.mp4', src: 'films/vex-film.mp4', captions: 'films/vex-film.vtt' },
   relay: { id: 'relay', title: 'Relay AI', text: 'Launch film for my own software.', time: '1 min 30', poster: 'img/video/relay.webp', clip: 'clips/relay.mp4', src: 'media/relay-film.mp4', captions: 'media/relay-film.vtt' }
 };

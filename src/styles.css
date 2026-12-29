@@ -126,6 +126,9 @@ button.card:not(.ad) .clip::after { content: ''; position: absolute; inset: 45% 
 .tag { position: absolute; left: 20px; bottom: 20px; z-index: 1; display: flex; align-items: center; gap: 13px; color: #fff; font-weight: 600; text-shadow: 0 1px 12px #000c; }
 .tag .play { background: var(--lime); border-color: var(--lime); color: var(--ink); }
 .card:hover .tag .play { background: #fff; border-color: #fff; }
+.newest { margin-bottom: clamp(40px, 3.6vw, 60px); }
+.wide { display: grid; grid-template-columns: 1fr minmax(0, 30%); gap: clamp(28px, 3.6vw, 64px); align-items: center; }
+.wide h3 { margin: 0; font-size: clamp(32px, 2.8vw, 46px); } .wide p { margin-top: 14px; }
 .aside { align-self: start; padding: 6px 0 0 clamp(0px, 2vw, 34px); }
 .aside h3 { font-size: clamp(30px, 2.5vw, 40px); margin-bottom: 18px; }
 .aside p { margin-bottom: 12px; max-width: 30em; } .aside .pill { margin-top: 16px; }
@@ -233,7 +236,8 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14
 
   .skills b { font-size: 24px; }
   .skills .w { grid-template-columns: 1fr 1fr; gap: 24px 20px; padding: 38px 0; }
-  .choose, .head, .two, .lead, .app, .flip, .me, .end-in { grid-template-columns: minmax(0, 1fr); }
+  .choose, .head, .two, .lead, .app, .flip, .me, .end-in, .wide { grid-template-columns: minmax(0, 1fr); }
+  .wide { gap: 20px; } .wide h3 { font-size: clamp(27px, 2vw, 33px); } .wide p { margin-top: 6px; }
   .head { gap: 14px; } .flip > :first-child { order: 0; } .aside { padding: 0; }
   .three { grid-template-columns: minmax(0, 1fr); gap: 48px; }
   .ads { grid-template-columns: 1fr 1fr; } .ads-text { grid-column: 1 / -1; padding: 0; margin-bottom: 8px; }
