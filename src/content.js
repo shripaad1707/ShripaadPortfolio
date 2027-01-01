@@ -39,6 +39,7 @@ export const SITES = [
 
 export const FILMS = {
   reel: { title: 'Showreel', src: 'films/showreel.mp4' },
+  vexon: { id: 'vexon', title: 'VEXON H1', text: 'Launch film for a concept headphone brand.', more: 'The headphones are 3D, down to the parts inside the ear cup. The same 3D model is in every scene.', time: '1 min 30', poster: 'img/video/vexon.webp', clip: 'clips/vexon.mp4', src: 'films/vexon-film.mp4', captions: 'films/vexon-film.vtt' },
   nolen: { id: 'nolen', title: 'NOLEN Drift Shirt', text: 'Launch film for a concept clothing brand.', more: 'The cloth, the stitching and the buttons are all 3D. No shirt was sewn and no camera was used.', time: '1 min 04', poster: 'img/video/nolen.webp', clip: 'clips/nolen.mp4', src: 'films/nolen-film.mp4', captions: 'films/nolen-film.vtt' },
   vex: { id: 'vex', title: 'VEX One', text: 'Launch film for a running shoe.', time: '1 min 06', poster: 'img/video/vex.webp', clip: 'clips/vex.mp4', src: 'films/vex-film.mp4', captions: 'films/vex-film.vtt' },
   relay: { id: 'relay', title: 'Relay AI', text: 'Launch film for my own software.', time: '1 min 30', poster: 'img/video/relay.webp', clip: 'clips/relay.mp4', src: 'media/relay-film.mp4', captions: 'media/relay-film.vtt' }
@@ -52,6 +53,7 @@ export const ADS = [
 ];
 
 export const MODELS = [
+  { name: 'VEXON H1', kind: 'Wireless headphones', shots: [['img/3d/vexon_q.webp', 'The headphones from the front left'], ['img/3d/vexon_parts.webp', 'The ear cup opened into its parts'], ['img/3d/vexon_port.webp', 'The buttons and the charging port']] },
   { name: 'VEX One', kind: 'Running shoe', shots: [['img/3d/vex_front3.webp', 'Front view of the shoe'], ['img/3d/vex_side.webp', 'Side view of the shoe'], ['img/3d/vex_heel.webp', 'Heel of the shoe']] },
   { name: 'Lumino One', kind: 'Compact camera', site: 'https://lumino-main.vercel.app', shots: [['img/3d/lumino_q.webp', 'Front view of the camera'], ['img/3d/lumino_back.webp', 'Back of the camera with its screen'], ['img/3d/lumino_top.webp', 'The camera from above']] },
   { name: 'Skyline Villas', kind: 'Three-storey home', site: 'https://skylinevillas-puce.vercel.app/', shots: [['img/3d/villa_q.webp', 'The villa and its garden'], ['img/3d/villa_close.webp', 'The front of the villa'], ['img/3d/villa_air.webp', 'The villa from above']] }

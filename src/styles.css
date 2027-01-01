@@ -126,6 +126,7 @@ button.card:not(.ad) .clip::after { content: ''; position: absolute; inset: 45% 
 .tag { position: absolute; left: 20px; bottom: 20px; z-index: 1; display: flex; align-items: center; gap: 13px; color: #fff; font-weight: 600; text-shadow: 0 1px 12px #000c; }
 .tag .play { background: var(--lime); border-color: var(--lime); color: var(--ink); }
 .card:hover .tag .play { background: #fff; border-color: #fff; }
+@media (max-width: 1240px) { .three .tag { left: 14px; bottom: 14px; gap: 10px; font-size: 16px; } .three .tag .play { width: 42px; height: 42px; } }
 .newest { margin-bottom: clamp(40px, 3.6vw, 60px); }
 .wide { display: grid; grid-template-columns: 1fr minmax(0, 30%); gap: clamp(28px, 3.6vw, 64px); align-items: center; }
 .wide h3 { margin: 0; font-size: clamp(32px, 2.8vw, 46px); } .wide p { margin-top: 14px; }

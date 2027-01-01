@@ -20,7 +20,7 @@ export default function Models() {
     <section id="3d-models" className="tint">
       <div className="w">
         <Head title="3D models">I build your product once in Blender. After that you can have a photo from any angle, in any light, without booking a studio.</Head>
-        <div className="three">{MODELS.map((m, i) => <Reveal key={m.name} delay={i * 0.08}><Model {...m} /></Reveal>)}</div>
+        <div className="two">{MODELS.map((m, i) => <Reveal key={m.name} delay={(i % 2) * 0.1}><Model {...m} /></Reveal>)}</div>
       </div>
     </section>
   );

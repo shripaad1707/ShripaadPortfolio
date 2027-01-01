@@ -2,8 +2,8 @@ import { ADS, FILMS } from '../content.js';
 import { Clip, Reveal, useDeck } from '../lib/motion.jsx';
 import { Head, Play } from './bits.jsx';
 
-const MAIN = [FILMS.vex, FILMS.relay];
-const IDS = [FILMS.nolen, ...MAIN].map(f => f.id);
+const MAIN = [FILMS.nolen, FILMS.vex, FILMS.relay];
+const IDS = [FILMS.vexon, ...MAIN].map(f => f.id);
 
 function Film({ film, deck, open, wide }) {
   return (
@@ -27,8 +27,8 @@ export default function Video({ open }) {
     <section id="video">
       <div className="w">
         <Head title="Video">Launch films for your website, and short vertical ads for Instagram and Facebook. Story, 3D, voice, music and edit included.</Head>
-        <Reveal className="newest"><Film film={FILMS.nolen} deck={deck} open={open} wide /></Reveal>
-        <div className="two">
+        <Reveal className="newest"><Film film={FILMS.vexon} deck={deck} open={open} wide /></Reveal>
+        <div className="three">
           {MAIN.map((f, i) => <Reveal key={f.id} delay={i * 0.1}><Film film={f} deck={deck} open={open} /></Reveal>)}
         </div>
         <div className="ads">
